@@ -28,8 +28,13 @@ SHOPIER_PRODUCT_URL_5PC = os.environ.get(
     "LUMIDESK_SHOPIER_5PC_URL",
     "https://www.shopier.com/54304646",
 )
-LICENSE_API_URL = os.environ.get("LUMIDESK_LICENSE_API_URL", "http://127.0.0.1:8787")
+LICENSE_API_URL = os.environ.get("LUMIDESK_LICENSE_API_URL", "")
 SUPPORT_URL = os.environ.get("LUMIDESK_SUPPORT_URL", "mailto:destek@lumidesk.app?subject=LumiDesk%20Lisans%20Yard%C4%B1m")
+
+# Tek sabit müşteri lisans kodu (müşteriye .txt içinde gönderilen anahtar)
+FIXED_MASTER_KEYS: dict[str, tuple[str, int]] = {
+    "LUMI-PRO26-WINT5-9482K": ("5pc", 5),
+}
 
 # Fiyat etiketleri
 PRICE_1PC_TRY = "₺149"
@@ -80,8 +85,12 @@ def normalize_key(key: str) -> str:
 
 
 def verify_key_offline(key: str, secret: str = DEFAULT_SIGNING_SECRET) -> LicenseResult:
-    """İnternet veya lisans sunucusu yokken HMAC imzasını doğrular."""
+    """Sabit müşteri anahtarını veya HMAC imzalı anahtarı anında doğrular."""
     clean = normalize_key(key)
+    if clean in FIXED_MASTER_KEYS:
+        plan, max_dev = FIXED_MASTER_KEYS[clean]
+        return LicenseResult(True, plan=plan, max_devices=max_dev, message="ok", mode="offline")
+
     parts = clean.split("-")
     if len(parts) != 4 or parts[0] != "LUMI":
         return LicenseResult(False, message="invalid_format")

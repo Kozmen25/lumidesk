@@ -1,0 +1,35 @@
+==================================================
+       ❄️ LumiDesk — Lisans Kodu & Kurulum ❄️
+==================================================
+
+Satın alımın için teşekkür ederiz!
+
+🔑 LİSANS ANAHTARIN:
+LUMI-PRO26-WINT5-9482K
+
+--------------------------------------------------
+NASIL KURULUR VE AÇILIR?
+--------------------------------------------------
+1. Bu klasördeki "LumiDesk.exe" dosyasına çift tıkla
+   (ek kurulum veya Python gerektirmez).
+
+2. İlk açılışta Windows SmartScreen uyarısı çıkarsa:
+   "Ek bilgi" (More info) -> "Yine de çalıştır" (Run anyway)
+   seçeneğine tıkla.
+
+3. Tanıtım turunun sonundaki lisans kutusuna yukarıdaki
+   kodu yapıştırıp "Kilidi aç" butonuna bas:
+   LUMI-PRO26-WINT5-9482K
+
+--------------------------------------------------
+KISA İPUÇLARI
+--------------------------------------------------
+- Sol fare tuşuna basılı tutup biriken karların üstünden
+  sürükleyerek kartopu yapabilir, iki kartopunu üst üste
+  koyarak kardan adam oluşturabilirsin.
+- Kardan adama tıklayıp şapka, gözlük ve atkı giydirebilirsin.
+- Pencereyi kapattığında uygulama sağ alttaki sistem
+  tepsisinde çalışmaya devam eder.
+
+Keyifli kullanımlar!
+LumiDesk
