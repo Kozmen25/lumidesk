@@ -29,4 +29,4 @@ services:
       - key: SMTP_FROM_NAME
         value: LumiDesk Lisans
       - key: LUMIDESK_DOWNLOAD_URL
-        sync: false
+        value: https://github.com/Kozmen25/lumidesk/releases/latest/download/LumiDesk.exe
