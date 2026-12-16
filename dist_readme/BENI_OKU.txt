@@ -1,0 +1,18 @@
+========================================
+   LumiDesk — Windows Hızlı Kurulum
+========================================
+
+1. LumiDesk.exe dosyasına çift tıklayın (ek bir kurulum veya Python gerekmez).
+2. İlk açılışta Windows SmartScreen uyarısı görürseniz:
+   "Ek bilgi" (More info) -> "Yine de çalıştır" (Run anyway) seçeneğine tıklayın.
+3. 10 adımlı canlı tanıtım turunu izleyin ve son ekranda e-postanıza gelen
+   LUMI-XXXXX-XXXXX-XXXXX lisans anahtarınızı yapıştırıp "Kilidi aç" butonuna basın.
+
+İpuçları:
+- Sol fare tuşuna basılı tutup biriken karların üstünden sürükleyerek kartopu yapabilir,
+  iki kartopunu üst üste koyarak kardan adam oluşturabilirsiniz.
+- Kardan adama tıklayarak şapka, gözlük, atkı ve aksesuar giydirebilirsiniz.
+- Pencereyi kapattığınızda LumiDesk sağ alttaki sistem tepsisinde çalışmaya devam eder.
+
+İyi kullanımlar!
+LumiDesk Ekibi

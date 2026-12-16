@@ -1,0 +1,32 @@
+services:
+  - type: web
+    name: lumidesk-server
+    runtime: python
+    plan: free
+    buildCommand: pip install -r server/requirements.txt
+    startCommand: uvicorn server.app:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: LUMIDESK_LICENSE_SECRET
+        value: LUMIDESK-CHANGE-THIS-PRODUCTION-SECRET-2026
+      - key: SHOPIER_5PC_PRODUCT_ID
+        value: "54304646"
+      - key: SHOPIER_5PC_MIN_PRICE
+        value: "200"
+      - key: ALLOW_UNSIGNED_LOCAL_TEST
+        value: "0"
+      - key: SHOPIER_OSB_USERNAME
+        sync: false
+      - key: SHOPIER_OSB_KEY
+        sync: false
+      - key: SMTP_HOST
+        value: smtp.gmail.com
+      - key: SMTP_PORT
+        value: "587"
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: SMTP_FROM_NAME
+        value: LumiDesk Lisans
+      - key: LUMIDESK_DOWNLOAD_URL
+        sync: false

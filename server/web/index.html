@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LumiDesk — Windows Masaüstün Artık Canlı</title>
+  <link rel="icon" type="image/png" href="/assets/lumidesk_icon.png" />
+  <style>
+    :root {
+      --bg-0: #081229;
+      --bg-1: #0e1e42;
+      --card: rgba(20, 36, 74, 0.72);
+      --border: rgba(148, 188, 255, 0.18);
+      --text: #eef4ff;
+      --muted: #9eb4dc;
+      --blue: #2563eb;
+      --sky: #38bdf8;
+      --green: #34d399;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 50% 0%, #152e66 0%, var(--bg-0) 58%);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+    #snowCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .wrap {
+      position: relative;
+      z-index: 2;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: #fff;
+      font-weight: 800;
+      font-size: 20px;
+    }
+    .brand img {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: #fff; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 15px;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform .15s, background .2s, box-shadow .2s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: linear-gradient(135deg, #2563eb, #3b82f6);
+      color: #fff;
+      box-shadow: 0 10px 28px rgba(37, 99, 235, 0.38);
+    }
+    .btn-primary:hover { box-shadow: 0 14px 34px rgba(56, 189, 248, 0.42); }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.15); }
+    .hero {
+      text-align: center;
+      padding: 46px 0 58px;
+    }
+    .hero-icon {
+      width: 96px;
+      height: 96px;
+      border-radius: 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 16px 42px rgba(0, 0, 0, 0.42);
+      border: 1px solid rgba(180, 220, 255, 0.25);
+    }
+    .pill {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #bae6fd;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-size: clamp(32px, 5.2vw, 52px);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.12;
+      margin-bottom: 16px;
+    }
+    .hero p {
+      max-width: 650px;
+      margin: 0 auto 28px;
+      color: var(--muted);
+      font-size: 17px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .sys-note {
+      font-size: 12px;
+      color: #7d96c4;
+    }
+    section { padding: 48px 0; }
+    h2 {
+      text-align: center;
+      font-size: clamp(24px, 3.6vw, 34px);
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+    .sec-sub {
+      text-align: center;
+      color: var(--muted);
+      max-width: 600px;
+      margin: 0 auto 30px;
+      font-size: 15px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      backdrop-filter: blur(10px);
+    }
+    .card .em { font-size: 28px; margin-bottom: 8px; }
+    .card h3 { font-size: 17px; margin-bottom: 6px; }
+    .card p { font-size: 14px; color: var(--muted); }
+    .wp-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: transform .2s, border-color .2s;
+    }
+    .wp-card:hover { transform: translateY(-4px); border-color: var(--sky); }
+    .wp-card img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      display: block;
+    }
+    .wp-card .cap {
+      padding: 12px 14px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .pricing-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 24px;
+      margin-top: 22px;
+    }
+    .price-card {
+      position: relative;
+      width: 320px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 30px 26px 26px;
+      text-align: center;
+    }
+    .price-card.featured {
+      border: 2px solid #3b82f6;
+      background: rgba(24, 48, 98, 0.85);
+      box-shadow: 0 18px 46px rgba(37, 99, 235, 0.28);
+    }
+    .badge {
+      position: absolute;
+      top: -13px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #3b82f6;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 14px;
+      border-radius: 999px;
+    }
+    .plan-name { color: #93c5fd; font-weight: 700; font-size: 14px; }
+    .price-val { font-size: 46px; font-weight: 900; margin: 6px 0 2px; }
+    .price-note { color: var(--muted); font-size: 13px; margin-bottom: 18px; }
+    .feat-list {
+      list-style: none;
+      text-align: left;
+      margin-bottom: 24px;
+      display: grid;
+      gap: 8px;
+      font-size: 14px;
+      color: #dce8ff;
+    }
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+    }
+    .step-num {
+      display: inline-flex;
+      width: 30px;
+      height: 30px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: rgba(56, 189, 248, 0.2);
+      color: var(--sky);
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+    footer {
+      text-align: center;
+      padding: 36px 0 46px;
+      color: #748cb8;
+      font-size: 13px;
+      border-top: 1px solid rgba(148, 188, 255, 0.12);
+      margin-top: 32px;
+    }
+    @media (max-width: 640px) {
+      .nav-links a:not(.btn) { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="snowCanvas"></canvas>
+
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="#">
+        <img src="/assets/lumidesk_icon.png" alt="LumiDesk" />
+        <span>LumiDesk</span>
+      </a>
+      <div class="nav-links">
+        <a href="#efektler">Efektler</a>
+        <a href="#duvarkagitlari">Duvar Kâğıtları</a>
+        <a href="#fiyatlar">Fiyatlar</a>
+        <a class="btn btn-primary" style="padding:9px 18px;font-size:13px;" href="/download">⬇️ İndir (Windows)</a>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <img class="hero-icon" src="/assets/lumidesk_icon.png" alt="LumiDesk İkonu" />
+      <div><span class="pill">❄️ Windows 10 & 11 • Tek Seferlik Ödeme • Abonelik Yok</span></div>
+      <h1>Bilgisayarının artık<br/>sıcak bir havası var.</h1>
+      <p>
+        Açık pencerelerinin, sekmelerinin ve görev çubuğunun üstünde tıklamayı hiç engellemeden kar, yağmur, sakura,
+        yıldız yağmuru ve ateş böcekleri — üstelik 6 el boyaması 24 saatlik dinamik duvar kâğıdıyla birlikte.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="/download">⬇️ Windows İçin İndir (LumiDesk.exe)</a>
+        <a class="btn btn-ghost" href="#fiyatlar">🛒 Lisans Al (₺149'dan başlayan)</a>
+      </div>
+      <div class="sys-note">Kurulum gerektirmez • İlk açılışta tüm efektleri ekranında canlı önizleyebilirsin • 5 dil desteği</div>
+    </header>
+
+    <section id="efektler">
+      <h2>6 Canlı Efekt + Etkileşimli Masaüstü Oyuncakları</h2>
+      <p class="sec-sub">Tüm tıklamaların arka plandaki uygulamalarına engelsiz geçer. Tam ekran oyun veya videolarda otomatik duraklatır.</p>
+      <div class="grid-3">
+        <div class="card">
+          <div class="em">❄️</div>
+          <h3>Kar & Kartopu Fiziği</h3>
+          <p>Kar pencerelerinin ve Chrome sekmelerinin üstünde birikir. Sol tıkla sürükleyip kartopu yuvarla, iki kartopunu üst üste koyup kardan adam yap!</p>
+        </div>
+        <div class="card">
+          <div class="em">🚜</div>
+          <h3>Paletli Kar Küreme Araçları</h3>
+          <p>Hem görev çubuğunda hem üst sekme şeridinde çalışan sarı kar küreme araçları biriken karları gerçekten küreyip temizler.</p>
+        </div>
+        <div class="card">
+          <div class="em">⛄</div>
+          <h3>Giydirilebilir Kardan Adam</h3>
+          <p>Kardan adamına tıklayıp 10 şapka (Noel, taç, kulaklık, bere, Viking), 6 atkı rengi, gözlük ve şeker bastonla süsle!</p>
+        </div>
+        <div class="card">
+          <div class="em">🌧️</div>
+          <h3>Yağmur & Şimşek</h3>
+          <p>Pencere kenarlarında sıçrayan gerçekçi yağmur damlaları ve hafif atmosferik şimşek parlamaları.</p>
+        </div>
+        <div class="card">
+          <div class="em">🍂 🌸</div>
+          <h3>Sonbahar & Sakura</h3>
+          <p>Pencerelere konup fare imleciyle savrulan akçaağaç yaprakları ve nazikçe süzülen kiraz çiçekleri.</p>
+        </div>
+        <div class="card">
+          <div class="em">✨ 💫</div>
+          <h3>Yıldız Yağmuru & Ateş Böcekleri</h3>
+          <p>Pencerelerde kıvılcım saçan meteorlar ve fare imlecini sabit bıraktığında etrafında toplanan ateş böcekleri.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="duvarkagitlari">
+      <h2>6 El Boyaması 24 Saat Dinamik Duvar Kâğıdı</h2>
+      <p class="sec-sub">Şafak, gün doğumu, öğle, altın saat, gün batımı ve gece ışığına göre otomatik dönüşen özel illüstrasyonlar.</p>
+      <div class="grid-3">
+        <div class="wp-card"><img src="/assets/wallpapers/snowy_cabin.jpg" alt="Karlı Kulübe" /><div class="cap">🏔️ Karlı Kulübe</div></div>
+        <div class="wp-card"><img src="/assets/wallpapers/christmas_village.jpg" alt="Yılbaşı Köyü" /><div class="cap">🎄 Yılbaşı Köyü</div></div>
+        <div class="wp-card"><img src="/assets/wallpapers/rainy_window.jpg" alt="Yağmurlu Pencere" /><div class="cap">🐱 Yağmurlu Pencere</div></div>
+        <div class="wp-card"><img src="/assets/wallpapers/autumn_valley.jpg" alt="Sonbahar Vadisi" /><div class="cap">🍁 Sonbahar Vadisi</div></div>
+        <div class="wp-card"><img src="/assets/wallpapers/sakura_hill.jpg" alt="Sakura Tepesi" /><div class="cap">🌸 Sakura Tepesi</div></div>
+        <div class="wp-card"><img src="/assets/wallpapers/firefly_lake.jpg" alt="Ateş Böceği Gölü" /><div class="cap">🏮 Ateş Böceği Gölü</div></div>
+      </div>
+    </section>
+
+    <section id="fiyatlar">
+      <h2>Bir kez öde. Sonsuza dek senin.</h2>
+      <p class="sec-sub">Abonelik yok, gizli ücret yok. Shopier güvencesiyle ödeme yaptığın anda lisans anahtarın e-postana gönderilir.</p>
+      <div class="pricing-row">
+        <div class="price-card">
+          <div class="plan-name">1 PC</div>
+          <div class="price-val">₺149</div>
+          <div class="price-note">tek seferlik ödeme, ömür boyu senin</div>
+          <ul class="feat-list">
+            <li>✓ 1 Windows bilgisayar için lisans</li>
+            <li>✓ Tüm 6 efekt, karakterler ve duvar kâğıtları</li>
+            <li>✓ Gelecekteki tüm güncellemeler dahil</li>
+            <li>✓ Anında e-posta ile anahtar teslimi</li>
+          </ul>
+          <a class="btn btn-ghost" style="width:100%;" href="https://www.shopier.com/54304576" target="_blank" rel="noopener">₺149 • Shopier ile Satın Al</a>
+        </div>
+
+        <div class="price-card featured">
+          <div class="badge">En avantajlı</div>
+          <div class="plan-name">5 PC Paketi</div>
+          <div class="price-val">₺249</div>
+          <div class="price-note">tek seferlik ödeme, arkadaşlarınla bölüş</div>
+          <ul class="feat-list">
+            <li>✓ En fazla 5 Windows bilgisayar için lisans</li>
+            <li>✓ Tüm 6 efekt, karakterler ve duvar kâğıtları</li>
+            <li>✓ Gelecekteki tüm güncellemeler dahil</li>
+            <li>✓ Anında e-posta ile anahtar teslimi</li>
+          </ul>
+          <a class="btn btn-primary" style="width:100%;" href="https://www.shopier.com/54304646" target="_blank" rel="noopener">₺249 • Shopier ile Satın Al</a>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Nasıl Çalışır?</h2>
+      <div class="steps-grid">
+        <div class="card">
+          <div class="step-num">1</div>
+          <h3>Ücretsiz İndir & Önizle</h3>
+          <p><strong>LumiDesk.exe</strong> dosyasını indirip çift tıkla; 10 adımlı canlı tanıtımda tüm efektleri kendi ekranında gör.</p>
+        </div>
+        <div class="card">
+          <div class="step-num">2</div>
+          <h3>Shopier ile Güvenli Öde</h3>
+          <p>1 PC veya 5 PC paketini seçip Shopier üzerinden tek seferlik ödemeni tamamla.</p>
+        </div>
+        <div class="card">
+          <div class="step-num">3</div>
+          <h3>Anahtarı Yapıştır & Kullan</h3>
+          <p>E-postana anında gelen <code>LUMI-...</code> anahtarını uygulamaya gir ve masaüstünün keyfini çıkar!</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      © 2026 LumiDesk • Windows 10/11 Masaüstü Atmosfer Uygulaması • Destek: destek@lumidesk.app
+    </footer>
+  </div>
+
+  <script>
+    const c = document.getElementById("snowCanvas");
+    const ctx = c.getContext("2d");
+    let w, h, flakes = [];
+    function resize() {
+      w = c.width = window.innerWidth;
+      h = c.height = window.innerHeight;
+      if (!flakes.length) {
+        for (let i = 0; i < 85; i++) {
+          flakes.push({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            r: 1 + Math.random() * 2.8,
+            vy: 0.4 + Math.random() * 1.1,
+            vx: -0.3 + Math.random() * 0.6,
+            a: 0.25 + Math.random() * 0.65
+          });
+        }
+      }
+    }
+    window.addEventListener("resize", resize);
+    resize();
+    function loop() {
+      ctx.clearRect(0, 0, w, h);
+      for (const f of flakes) {
+        f.y += f.vy;
+        f.x += f.vx + Math.sin(f.y * 0.015) * 0.35;
+        if (f.y > h + 5) { f.y = -5; f.x = Math.random() * w; }
+        if (f.x < -5) f.x = w + 5;
+        if (f.x > w + 5) f.x = -5;
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(240, 248, 255, ${f.a})`;
+        ctx.fill();
+      }
+      requestAnimationFrame(loop);
+    }
+    loop();
+  </script>
+</body>
+</html>
